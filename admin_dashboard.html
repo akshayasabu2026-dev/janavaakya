@@ -1,0 +1,368 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 1.5rem; max-width: 1200px;">
+    <div class="dashboard-header"
+        style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: start;">
+        <div>
+            <h1
+                style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #6366F1, #8B5CF6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                Admin Dashboard</h1>
+            <p style="color: #64748b; font-size: 1.1rem;">Manage reporters and view registered users.</p>
+        </div>
+
+    </div>
+
+    <!-- Reporters Section -->
+    <div class="dashboard-section" style="margin-bottom: 4rem;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                </path>
+            </svg>
+            Reporters
+        </h2>
+        {% if reporters %}
+        <div class="user-list"
+            style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background: #f8fafc;">
+                    <tr>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Reporter
+                        </th>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Contact
+                        </th>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Location
+                        </th>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Joined
+                        </th>
+                        <th style="padding: 1rem 1.5rem; text-align: right; font-weight: 600; color: #475569;">Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reporter in reporters %}
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 1rem 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <img src="{{ reporter.picture if reporter.picture and 'default_avatar.png' not in reporter.picture else 'https://ui-avatars.com/api/?name=' + (reporter.full_name or reporter.username) + '&background=E0E7FF&color=4F46E5&bold=true' }}"
+                                    alt="{{ reporter.username }}"
+                                    style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0;">
+                                <div>
+                                    <h3 style="margin: 0; font-size: 1rem; font-weight: 700; color: #0f172a;">{{
+                                        reporter.full_name or reporter.username }}</h3>
+                                    <p style="margin: 0; color: #64748b; font-size: 0.85rem;">@{{ reporter.username }}
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 1rem 1.5rem;">
+                            <div style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: #475569;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                    {{ reporter.email }}
+                                </div>
+                                {% if reporter.phone %}
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: #64748b;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                        </path>
+                                    </svg>
+                                    {{ reporter.phone }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td style="padding: 1rem 1.5rem;">
+                            {% if reporter.location %}
+                            <div
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #475569;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                {{ reporter.location }}
+                            </div>
+                            {% else %}
+                            <span style="color: #94a3b8; font-size: 0.9rem;">-</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 1rem 1.5rem;">
+                            <span style="color: #475569; font-size: 0.9rem; font-weight: 500;">
+                                {{ reporter.joined }}
+                            </span>
+                        </td>
+                        <td style="padding: 1rem 1.5rem; text-align: right;">
+                            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                    <button onclick="openViewModal(this)"
+                                        data-fullname="{{ reporter.full_name or reporter.username }}"
+                                        data-username="{{ reporter.username }}" data-email="{{ reporter.email }}"
+                                        data-phone="{{ reporter.phone or '-' }}"
+                                        data-location="{{ reporter.location or '-' }}"
+                                        data-bio="{{ reporter.bio or 'No bio available.' }}"
+                                        data-picture="{{ reporter.picture if reporter.picture and 'default_avatar.png' not in reporter.picture else 'https://ui-avatars.com/api/?name=' + (reporter.full_name or reporter.username) + '&background=E0E7FF&color=4F46E5&bold=true' }}"
+                                        data-joined="{{ reporter.joined }}" class="btn btn-sm btn-outline"
+                                        style="color: #6366F1; border-color: #6366F1; font-size: 0.85rem; padding: 0.4rem 1rem;">
+                                        View
+                                    </button>
+                                    <a href="{{ url_for('revoke_reporter', user_id=reporter.id) }}"
+                                        class="btn btn-sm btn-outline"
+                                        style="color: #ef4444; border-color: #ef4444; font-size: 0.85rem; padding: 0.4rem 1rem;"
+                                        onclick="return confirm('Are you sure used to revoke reporter status?')">
+                                        Revoke Access
+                                    </a>
+                                </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: #94a3b8; font-style: italic;">No reporters assigned yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- All Users Section -->
+    <div class="dashboard-section">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Registered Users
+        </h2>
+        <div class="user-list"
+            style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background: #f8fafc;">
+                    <tr>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Username
+                        </th>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Role</th>
+                        <th style="padding: 1rem 1.5rem; text-align: right; font-weight: 600; color: #475569;">Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 1rem 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div
+                                    style="width: 32px; height: 32px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #64748b; font-size: 0.8rem;">
+                                    {{ user.username[0] | upper }}
+                                </div>
+                                <span style="font-weight: 500;">{{ user.username }}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 1rem 1.5rem;">
+                            <span
+                                style="padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 500; background: {{ '#e0e7ff' if user.role == 'reporter' else '#f1f5f9' }}; color: {{ '#4338ca' if user.role == 'reporter' else '#475569' }};">
+                                {{ user.role | title }}
+                            </span>
+                        </td>
+                        <td style="padding: 1rem 1.5rem; text-align: right;">
+                            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                <button onclick="openViewModal(this)"
+                                    data-fullname="{{ user.full_name or user.username }}"
+                                    data-username="{{ user.username }}" data-email="{{ user.email }}"
+                                    data-phone="{{ user.phone or '-' }}" data-location="{{ user.location or '-' }}"
+                                    data-bio="{{ user.bio or 'No bio available.' }}"
+                                    data-picture="{{ user.picture if user.picture and 'default_avatar.png' not in user.picture else 'https://ui-avatars.com/api/?name=' + (user.full_name or user.username) + '&background=E0E7FF&color=4F46E5&bold=true' }}"
+                                    data-joined="{{ user.joined }}" {% if user.role !='reporter' and user.role !='admin'
+                                    %} data-make-reporter-url="{{ url_for('make_reporter', user_id=user.id) }}" {% endif
+                                    %} class="btn btn-sm btn-outline"
+                                    style="color: #6366F1; border-color: #6366F1; font-size: 0.85rem; padding: 0.4rem 1rem;">
+                                    View
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Advertisements Section -->
+    <div class="dashboard-section" style="margin-top: 4rem;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            Manage Advertisements
+        </h2>
+        {% if ads %}
+        <div class="user-list"
+            style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background: #f8fafc;">
+                    <tr>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Company & Ad Title</th>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Duration</th>
+                        <th style="padding: 1rem 1.5rem; text-align: left; font-weight: 600; color: #475569;">Status</th>
+                        <th style="padding: 1rem 1.5rem; text-align: right; font-weight: 600; color: #475569;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ad in ads %}
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 1rem 1.5rem;">
+                            <div style="font-weight: 600; color: #0f172a;">{{ ad.company_name }}</div>
+                            <div style="font-size: 0.85rem; color: #64748b;">{{ ad.title }}</div>
+                        </td>
+                        <td style="padding: 1rem 1.5rem; color: #475569;">{{ ad.duration }} Days</td>
+                        <td style="padding: 1rem 1.5rem;">
+                            <span style="padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 500; 
+                                {% if ad.status == 'approved' %}background: #dcfce7; color: #166534;
+                                {% elif ad.status == 'rejected' %}background: #fee2e2; color: #991b1b;
+                                {% else %}background: #fef9c3; color: #854d0e;{% endif %}">
+                                {{ ad.status | title }}
+                            </span>
+                        </td>
+                        <td style="padding: 1rem 1.5rem; text-align: right;">
+                            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                <a href="{{ url_for('view_advertisement', ad_id=ad.id) }}" class="btn btn-sm btn-outline" style="color: #3b82f6; border-color: #3b82f6; padding: 0.4rem 0.8rem; font-size: 0.85rem;">View & Chat</a>
+                                {% if ad.status == 'pending' %}
+                                <form method="POST" action="{{ url_for('manage_advertisement', ad_id=ad.id) }}" style="display: inline;">
+                                    <input type="hidden" name="action" value="approve">
+                                    <button type="submit" class="btn btn-sm" style="background: #10b981; color: white; padding: 0.4rem 0.8rem; font-size: 0.85rem; border: none; border-radius: 6px; cursor: pointer;">Approve</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('manage_advertisement', ad_id=ad.id) }}" style="display: inline;">
+                                    <input type="hidden" name="action" value="reject">
+                                    <button type="submit" class="btn btn-sm" style="background: #ef4444; color: white; padding: 0.4rem 0.8rem; font-size: 0.85rem; border: none; border-radius: 6px; cursor: pointer;">Reject</button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: #94a3b8; font-style: italic;">No advertisements submitted yet.</p>
+        {% endif %}
+    </div>
+</div>
+<!-- Edit Reporter Modal -->
+<!-- View Reporter Modal -->
+<div id="viewReporterModal" class="modal">
+    <div class="modal-overlay" onclick="closeViewModal()"></div>
+    <div class="modal-content animate-in" style="max-width: 420px; padding: 0; border-radius: 24px; overflow: hidden;">
+        <button class="modal-close" onclick="closeViewModal()" style="z-index: 10; color: white;">&times;</button>
+
+        <!-- Header Gradient -->
+        <div style="height: 80px; background: linear-gradient(135deg, #6366F1, #8B5CF6);"></div>
+
+        <div class="auth-box" style="text-align: center; margin-top: -40px; padding: 0 1.5rem 1.5rem;">
+            <!-- Profile Photo -->
+            <div style="margin-bottom: 0.5rem; position: relative; display: inline-block;">
+                <img id="view-picture" src="" alt="Profile"
+                    style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 4px solid white; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            </div>
+
+            <!-- Basic Info -->
+            <h2 id="view-fullname"
+                style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; color: #0f172a; margin: 0.25rem 0 0.1rem;">
+            </h2>
+            <div id="view-username" style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.25rem;"></div>
+            <div id="view-email-text" style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;"></div>
+
+            <!-- Details List -->
+            <div style="text-align: left;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                    <div>
+                        <label
+                            style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Phone</label>
+                        <div id="view-phone"
+                            style="display: block; color: #0f172a; font-weight: 500; font-size: 0.9rem; background: white; border: 1px solid #e2e8f0; padding: 0.6rem 0.75rem; border-radius: 8px;">
+                        </div>
+                    </div>
+                    <div>
+                        <label
+                            style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Location</label>
+                        <div id="view-location"
+                            style="display: block; color: #0f172a; font-weight: 500; font-size: 0.9rem; background: white; border: 1px solid #e2e8f0; padding: 0.6rem 0.75rem; border-radius: 8px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 0.75rem;">
+                    <label
+                        style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Bio</label>
+                    <div id="view-bio"
+                        style="color: #0f172a; font-size: 0.9rem; line-height: 1.4; background: white; border: 1px solid #e2e8f0; padding: 0.6rem 0.75rem; border-radius: 8px;">
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label
+                    style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Joined</label>
+                <div id="view-joined" style="color: #64748b; font-size: 0.9rem; font-style: italic;"></div>
+            </div>
+
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <button class="btn btn-outline" onclick="closeViewModal()" style="flex: 1;">Close</button>
+            <a id="view-make-reporter-btn" href="#" class="btn btn-primary" style="flex: 1; display: none;">Make
+                Reporter</a>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+    function openViewModal(button) {
+        const modal = document.getElementById('viewReporterModal');
+
+        // Populate data
+        document.getElementById('view-picture').src = button.getAttribute('data-picture');
+        document.getElementById('view-fullname').textContent = button.getAttribute('data-fullname');
+        document.getElementById('view-username').textContent = '@' + button.getAttribute('data-username');
+        document.getElementById('view-email-text').textContent = button.getAttribute('data-email');
+        document.getElementById('view-location').textContent = button.getAttribute('data-location');
+        document.getElementById('view-joined').textContent = button.getAttribute('data-joined');
+        document.getElementById('view-bio').textContent = button.getAttribute('data-bio');
+
+        // Handle Make Reporter Button
+        const makeReporterBtn = document.getElementById('view-make-reporter-btn');
+        const makeReporterUrl = button.getAttribute('data-make-reporter-url');
+
+        if (makeReporterUrl) {
+            makeReporterBtn.href = makeReporterUrl;
+            makeReporterBtn.style.display = 'block';
+        } else {
+            makeReporterBtn.style.display = 'none';
+        }
+
+        modal.style.display = 'flex';
+        setTimeout(() => {
+            modal.classList.add('active');
+        }, 10);
+    }
+
+    function closeViewModal() {
+        const modal = document.getElementById('viewReporterModal');
+        modal.classList.remove('active');
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+    }
+</script>
+{% endblock %}
